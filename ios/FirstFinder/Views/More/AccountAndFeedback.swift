@@ -142,7 +142,7 @@ struct MyAccountPage: View {
                             })) {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("Show on Explore").font(.subheadline.weight(.medium))
-                                    Text(share.visibility == "listed" ? "Your shelf appears on FirstFinder's public Explore page." : "Only pages listed on search engines can appear on Explore.")
+                                    Text(share.visibility == "listed" ? "Your shelf appears on FirstFinder's public Explore page." : "Only pages listed on search engines can appear on Explore. Choose “Listed on search engines” under Share on your collection to turn this on.")
                                         .font(.caption).foregroundStyle(Theme.brown)
                                 }
                             }
