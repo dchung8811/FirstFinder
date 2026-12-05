@@ -50,7 +50,7 @@ export default function PublicWishlist({ wants }) {
 
   return (
     <section className="mt-16 border-t border-[#e0d2bc] pt-12">
-      <h2 className="font-display text-3xl font-semibold tracking-tight md:text-4xl">Still looking for</h2>
+      <h2 className="font-hero text-3xl tracking-tight md:text-4xl">Still looking for</h2>
       <p className="mt-4 max-w-2xl text-lg leading-8 text-[#665746]">
         {wants.length === 1 ? "One copy" : `${wants.length} copies`}, described exactly. If you have one, or see one, you
         know what would make it a yes.

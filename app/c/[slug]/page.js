@@ -93,7 +93,7 @@ export default async function SharedCollectionPage({ params }) {
         <div className="font-ledger inline-flex items-center gap-2 rounded-full border border-[#d9c9b0] bg-[#fff8ee] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#655644]">
           A shared collection
         </div>
-        <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight md:text-6xl">{collection.title}</h1>
+        <h1 className="font-hero mt-5 text-4xl tracking-tight md:text-6xl">{collection.title}</h1>
         {collection.blurb && <p className="mt-5 max-w-2xl text-lg leading-8 text-[#665746]">{collection.blurb}</p>}
 
         {/* Counts, never totals. A page that leads with a collection's dollar

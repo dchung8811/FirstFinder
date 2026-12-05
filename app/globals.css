@@ -8,6 +8,10 @@ body {
   font-family: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }
 
+.font-hero {
+  font-family: var(--font-caslon-display), var(--font-fraunces), Georgia, serif;
+}
+
 .font-ledger {
   font-family: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
   font-variant-numeric: tabular-nums;

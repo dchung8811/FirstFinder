@@ -3509,7 +3509,7 @@ function FeaturesPage() {
       <div className="font-ledger inline-flex items-center gap-2 rounded-full border border-[#d9c9b0] bg-[#fff8ee] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#655644]">
         Features
       </div>
-      <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight md:text-6xl">Everything FirstFinder does.</h1>
+      <h1 className="font-hero mt-5 text-4xl tracking-tight md:text-6xl">Everything FirstFinder does.</h1>
       <p className="mt-5 text-lg leading-8 text-[#665746]">
         Newest first, dated by the day each one went live. For what's coming next, see the Roadmap.
       </p>
@@ -3555,7 +3555,7 @@ function RoadmapPage() {
         <div className="font-ledger inline-flex items-center gap-2 rounded-full border border-[#d9c9b0] bg-[#fff8ee] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#655644]">
           Roadmap
         </div>
-        <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight md:text-6xl">What's next for FirstFinder.</h1>
+        <h1 className="font-hero mt-5 text-4xl tracking-tight md:text-6xl">What's next for FirstFinder.</h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-[#665746]">
           A working roadmap, not a promise list — sequencing shifts as we learn what collectors actually reach for. Shaped by what serious collectors already expect from graded-collectibles registries and rare-book marketplaces.
         </p>
@@ -3820,7 +3820,7 @@ function ContributePage({ onGoToFeedback }) {
         <div className="font-ledger inline-flex items-center gap-2 rounded-full border border-[#d9c9b0] bg-[#fff8ee] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#655644]">
           <Icon name="github" size={13} /> Open source
         </div>
-        <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight md:text-6xl">
+        <h1 className="font-hero mt-5 text-4xl tracking-tight md:text-6xl">
           FirstFinder is yours to build on.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-[#665746]">
@@ -3897,7 +3897,7 @@ function ContributePage({ onGoToFeedback }) {
       </div>
 
       <div className="mt-14">
-        <h2 className="font-display text-3xl font-semibold tracking-tight">Ready for someone to pick up</h2>
+        <h2 className="font-hero text-3xl tracking-tight">Ready for someone to pick up</h2>
         <p className="mt-2 max-w-2xl leading-7 text-[#665746]">
           Read straight from GitHub, so this is what's genuinely open right now.
         </p>
@@ -4003,7 +4003,7 @@ const aboutNonAudience = [
 function AboutPage({ onGoToFeedback, onGoToContribute }) {
   return (
     <section className="mx-auto max-w-3xl px-6 py-16 md:py-20">
-      <h1 className="font-display text-4xl font-semibold tracking-tight md:text-6xl">The story behind First Finder.</h1>
+      <h1 className="font-hero text-4xl tracking-tight md:text-6xl">The story behind First Finder.</h1>
 
       <div className="mt-8 space-y-5 text-lg leading-8 text-[#665746]">
         {aboutParagraphs.map((paragraph, index) => (
@@ -4299,7 +4299,7 @@ function LegalDocument({ eyebrow, title, lastUpdated, summary, sections, note })
       <div className="font-ledger inline-flex items-center gap-2 rounded-full border border-[#d9c9b0] bg-[#fff8ee] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#655644]">
         {eyebrow}
       </div>
-      <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight md:text-5xl">{title}</h1>
+      <h1 className="font-hero mt-5 text-4xl tracking-tight md:text-5xl">{title}</h1>
       <p className="font-ledger mt-4 text-sm text-[#8a7a64]">Last updated {lastUpdated}</p>
 
       <div className="mt-10 rounded-[2rem] border border-[#d8c7ad] bg-[#fbf5e9] p-6 md:p-7">
@@ -4643,7 +4643,7 @@ function SupportPage({ onNavigate, isLoggedIn }) {
       <div className="font-ledger inline-flex items-center gap-2 rounded-full border border-[#d9c9b0] bg-[#fff8ee] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#655644]">
         Support
       </div>
-      <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight md:text-5xl">Getting help.</h1>
+      <h1 className="font-hero mt-5 text-4xl tracking-tight md:text-5xl">Getting help.</h1>
       <p className="mt-5 leading-8 text-[#665746]">
         For the FirstFinder website and iPhone app. The quickest answers are below; for anything else, write to us.
       </p>
@@ -5232,7 +5232,7 @@ function HomePage({ onGetStarted }) {
           the clip the whole page scrolls sideways. */}
       <section className="overflow-hidden pb-16 pt-14 md:pb-20 md:pt-20">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="mx-auto max-w-3xl px-6 text-center">
-          <h1 className="font-display text-5xl font-semibold leading-[1.02] tracking-tight text-[#201a14] md:text-[4.4rem]">
+          <h1 className="font-hero text-5xl leading-[1.02] tracking-tight text-[#201a14] md:text-[4.4rem]">
             All your favorite finds catalogued.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-[#665746]">
@@ -5265,7 +5265,7 @@ function HomePage({ onGetStarted }) {
             <div className="inline-flex items-center gap-2 rounded-full bg-[#fff7ea]/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.16em] text-[#d8e6e2]">
               <Icon name="receipt" size={14} /> Your ledger
             </div>
-            <h2 className="font-display mt-5 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">Every find gets its own record.</h2>
+            <h2 className="font-hero mt-5 text-3xl leading-tight tracking-tight md:text-4xl">Every find gets its own record.</h2>
             <p className="mt-4 max-w-xl text-lg leading-8 text-[#d8e6e2]">
               Photos of the item and its receipt, the edition and condition, where you found it, what you paid, and what
               it&rsquo;s worth now &mdash; all on one page, so the proof is there when you need it.
@@ -5309,7 +5309,7 @@ function HomePage({ onGetStarted }) {
       <section id="how-it-works" className="bg-[#fbf5e9]">
         <div className="mx-auto max-w-6xl px-6 py-16 md:py-20">
           <div className="mx-auto max-w-3xl">
-            <h2 className="font-display text-center text-3xl font-semibold tracking-tight md:text-4xl">See it in 90 seconds.</h2>
+            <h2 className="font-hero text-center text-3xl tracking-tight md:text-4xl">See it in 90 seconds.</h2>
             {/* The recording is a portrait iPhone capture, so the frame takes
                 its exact 600:1304 shape -- object-cover in any other box would
                 crop the status bar or the form fields off the edges. Capped at
