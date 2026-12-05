@@ -171,7 +171,20 @@ final class LiveStore: CollectionStore, @unchecked Sendable {
     }
 
     func accessToken() async -> String? {
-        try? await client.auth.session.accessToken
+        await siteToken(forceRefresh: false)
+    }
+
+    // A token with at least SiteAuth.minimumLifetime left, or a new one after
+    // the site refused the last (forceRefresh). A refresh that fails for the
+    // network falls back to the stored token, which may still be good. A
+    // revoked session is gone by then: the SDK clears it and emits signedOut,
+    // which takes the collector to the login form.
+    private func siteToken(forceRefresh: Bool) async -> String? {
+        guard let current = try? await client.auth.session else { return nil }
+        let expiresAt = Date(timeIntervalSince1970: current.expiresAt)
+        guard forceRefresh || SiteAuth.needsRefresh(expiresAt: expiresAt) else { return current.accessToken }
+        if let refreshed = try? await client.auth.refreshSession() { return refreshed.accessToken }
+        return forceRefresh ? nil : client.auth.currentSession?.accessToken
     }
 
     // MARK: Reads
@@ -270,28 +283,12 @@ final class LiveStore: CollectionStore, @unchecked Sendable {
         var request = URLRequest(url: url)
         request.httpMethod = "GET"
         request.cachePolicy = .reloadIgnoringLocalCacheData
-        if authorized {
-            guard let token = await accessToken() else { throw StoreError.notSignedIn }
-            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
-        }
-        do {
-            let (data, response) = try await session.data(for: request)
-            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-            guard (200..<300).contains(status) else {
-                let message = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["error"] as? String
-                throw StoreError.failed(message ?? "The site answered \(status).")
-            }
-            return data
-        } catch let error as StoreError {
-            throw error
-        } catch {
-            throw Self.translate(error)
-        }
+        guard authorized else { return try Self.checked(try await send(request)) }
+        return try await sendAuthorized(request)
     }
 
     func postSiteJSON(path: String, body: Data) async throws -> Data {
         guard let url = URL(string: path, relativeTo: siteURL) else { throw StoreError.failed("Bad path \(path)") }
-        guard let token = await accessToken() else { throw StoreError.notSignedIn }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.httpBody = body
@@ -299,20 +296,44 @@ final class LiveStore: CollectionStore, @unchecked Sendable {
         // can outlast the default 60 seconds.
         request.timeoutInterval = 300
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        return try await sendAuthorized(request)
+    }
+
+    // Sends with the collector's token, and once more with a fresh one if the
+    // site says it can't verify the first (#293; SiteAuth says why).
+    private func sendAuthorized(_ base: URLRequest) async throws -> Data {
+        guard var token = await siteToken(forceRefresh: false) else { throw StoreError.notSignedIn }
+        var attempt = 0
+        while true {
+            var request = base
+            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+            let answer = try await send(request)
+            if SiteAuth.shouldRetryWithFreshToken(status: answer.status, attempt: attempt),
+               let fresh = await siteToken(forceRefresh: true) {
+                token = fresh
+                attempt += 1
+                continue
+            }
+            return try Self.checked(answer)
+        }
+    }
+
+    private func send(_ request: URLRequest) async throws -> (data: Data, status: Int) {
         do {
             let (data, response) = try await session.data(for: request)
-            let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-            guard (200..<300).contains(status) else {
-                let message = (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?["error"] as? String
-                throw StoreError.failed(message ?? "The site answered \(status).")
-            }
-            return data
-        } catch let error as StoreError {
-            throw error
+            return (data, (response as? HTTPURLResponse)?.statusCode ?? 0)
         } catch {
             throw Self.translate(error)
         }
+    }
+
+    // A refusal comes back in the site's own words when it gave any.
+    private static func checked(_ answer: (data: Data, status: Int)) throws -> Data {
+        guard (200..<300).contains(answer.status) else {
+            let message = (try? JSONSerialization.jsonObject(with: answer.data) as? [String: Any])?["error"] as? String
+            throw StoreError.failed(message ?? "The site answered \(answer.status).")
+        }
+        return answer.data
     }
 
     // MARK: Writes
