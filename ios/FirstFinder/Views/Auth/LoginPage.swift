@@ -117,12 +117,12 @@ struct LoginPage: View {
                     if AuthFlow.showsSocialButtons(step) {
                         OrDivider().padding(.vertical, 22)
                         VStack(spacing: 12) {
-                            SocialAuthButton(systemImage: "g.circle", title: "Continue with Google") { Task { await google() } }
+                            SocialAuthButton(icon: Image("GoogleG"), title: "Continue with Google") { Task { await google() } }
                                 .disabled(loading)
                             if AppConfig.appleSignInEnabled() {
                                 AppleSignInButton { message = .init(kind: .error, text: $0) }
                             } else {
-                                SocialAuthButton(systemImage: "apple.logo", title: "Continue with Apple") {
+                                SocialAuthButton(icon: Image(systemName: "apple.logo"), title: "Continue with Apple") {
                                     message = .init(kind: .error, text: "Sign in with Apple isn't available yet. Use Google or your email.")
                                 }
                             }
@@ -317,19 +317,36 @@ struct AppleSignInButton: View {
             }
         }
         .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+        // Apple's button reads its style only when it's first drawn. The
+        // app's Appearance setting can switch the scheme after that, which
+        // left a black button on the dark page; rebuilding it on each change
+        // keeps it white in dark mode, as Apple's guidelines ask.
+        .id(colorScheme)
         .frame(height: 48)
         .clipShape(Capsule())
     }
 }
 
+// Google's sign-in branding rules require its full-color "G", never a
+// one-color outline, so the Google button shows the GoogleG asset in its own
+// four colors (the same artwork as the web's Icon "google"). Any other icon
+// takes the button's green.
 struct SocialAuthButton: View {
-    let systemImage: String
+    let icon: Image
     let title: String
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Label(title, systemImage: systemImage)
+            Label {
+                Text(title)
+            } icon: {
+                icon
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 20, height: 20)
+                    .accessibilityHidden(true)
+            }
                 .font(.body.weight(.semibold))
                 .frame(maxWidth: .infinity, minHeight: 48)
                 .foregroundStyle(Theme.green)
