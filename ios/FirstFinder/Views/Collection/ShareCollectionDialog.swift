@@ -18,6 +18,8 @@ struct ShareCollectionDialog: View {
         _draft = State(initialValue: settings)
     }
 
+    private static let visibilityAnchor = "visibility"
+
     private var dirty: Bool { PublicCollection.settingsChanged(saved: settings, draft: draft) }
     private var sharedItems: [Item] { app.inventory.filter { PublicCollection.isItemShared($0, draft) } }
     private var isLive: Bool { settings.visibility != "off" }
@@ -30,23 +32,27 @@ struct ShareCollectionDialog: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Eyebrow("Share")
-                        Text("Your public collection page").font(.display(28, relativeTo: .title).weight(.semibold))
-                        Text("A read-only page you can send to anyone. You choose what it shows — it starts with titles, editions, condition and photos, and nothing about money.")
-                            .font(.subheadline).foregroundStyle(Theme.brown)
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 22) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Eyebrow("Share")
+                            Text("Your public collection page").font(.display(28, relativeTo: .title).weight(.semibold))
+                            Text("A read-only page you can send to anyone. You choose what it shows — it starts with titles, editions, condition and photos, and nothing about money.")
+                                .font(.subheadline).foregroundStyle(Theme.brown)
+                        }
+                        if let shareURL { linkPanel(shareURL) }
+                        visibility.id(Self.visibilityAnchor)
+                        Field(label: "Page title", text: $draft.title)
+                        presets
+                        alsoShow
+                        ExploreSettings(draft: $draft, sharedItems: sharedItems) {
+                            withAnimation { proxy.scrollTo(Self.visibilityAnchor, anchor: .top) }
+                        }
+                        preview
                     }
-                    if let shareURL { linkPanel(shareURL) }
-                    visibility
-                    Field(label: "Page title", text: $draft.title)
-                    presets
-                    alsoShow
-                    ExploreSettings(draft: $draft, sharedItems: sharedItems)
-                    preview
+                    .padding(20)
                 }
-                .padding(20)
             }
             .background(Theme.page)
             .navigationTitle("Share")
@@ -217,6 +223,9 @@ struct ShareToggle: View {
 struct ExploreSettings: View {
     @Binding var draft: ShareSettings
     let sharedItems: [Item]
+    // Takes the collector up to "Who can see it". The choice to be listed on
+    // search engines is made there, where it's explained, never from here.
+    var showVisibility: () -> Void = {}
     @State private var filter = ""
 
     var body: some View {
@@ -239,23 +248,49 @@ struct ExploreSettings: View {
                 Text("\(draft.blurb.count)/\(PublicCollection.blurbMax)").font(.caption).foregroundStyle(Theme.brownMuted)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            Toggle(isOn: Binding(get: { on }, set: { draft.showOnExplore = $0 })) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Show on Explore").font(.subheadline.weight(.medium)).foregroundStyle(listed ? Theme.ink : Theme.brownMuted)
-                    Text(listed
-                         ? "Your shelf appears on FirstFinder's public Explore page: its title, item count, and \(Mapping.exploreStripLimit) covers. Never prices, values or notes, whatever you switch on below."
-                         : "Explore only includes pages listed on search engines. Choose “Listed on search engines” above to turn this on.")
-                        .font(.caption).foregroundStyle(Theme.brownSoft)
+            Group {
+                if listed {
+                    Toggle(isOn: Binding(get: { on }, set: { draft.showOnExplore = $0 })) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Show on Explore").font(.subheadline.weight(.medium)).foregroundStyle(Theme.ink)
+                            Text("Your shelf appears on FirstFinder's public Explore page: its title, item count, and \(Mapping.exploreStripLimit) covers. Never prices, values or notes, whatever you switch on below.")
+                                .font(.caption).foregroundStyle(Theme.brownSoft)
+                        }
+                    }
+                    .toggleStyle(CheckboxToggleStyle())
+                } else {
+                    locked
                 }
             }
-            .toggleStyle(CheckboxToggleStyle())
-            .disabled(!listed)
             .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(listed ? Theme.surfaceRaised : Theme.adaptive(0xf3ece1, dark: 0x0f332d), in: RoundedRectangle(cornerRadius: 16))
             .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.borderSoft))
 
             if on { picker }
         }
+    }
+
+    // Issue #292: this used to be a disabled checkbox, which the press style
+    // dims to half opacity, explanation and all, and which ignores taps, so
+    // it read as broken. A lock says it's held back on purpose, the reason
+    // stays readable, and a tap goes to the setting that unlocks it.
+    private var locked: some View {
+        Button(action: showVisibility) {
+            HStack(alignment: .top, spacing: 10) {
+                Image(systemName: "lock.fill").foregroundStyle(Theme.brownMuted).imageScale(.large)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Show on Explore").font(.subheadline.weight(.medium)).foregroundStyle(Theme.brownMuted)
+                    Text("Explore only includes pages listed on search engines. Choose “Listed on search engines” above to turn this on.")
+                        .font(.caption).foregroundStyle(Theme.brown)
+                    Text("Choose who can see it").font(.caption.weight(.semibold)).foregroundStyle(Theme.green)
+                }
+                Spacer(minLength: 0)
+            }
+        }
+        .buttonStyle(.ffPress)
+        .accessibilityLabel("Show on Explore, off")
+        .accessibilityHint("Only pages listed on search engines can appear on Explore. Double-tap to choose who can see your page.")
     }
 
     private var picker: some View {
