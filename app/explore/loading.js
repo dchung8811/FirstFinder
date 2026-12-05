@@ -60,7 +60,7 @@ export default function Loading() {
         <div className="font-ledger inline-flex items-center gap-2 rounded-full border border-[#d9c9b0] bg-[#fff8ee] px-4 py-2 text-xs uppercase tracking-[0.2em] text-[#655644]">
           Explore
         </div>
-        <h1 className="font-display mt-5 text-4xl font-semibold tracking-tight md:text-6xl">Shelves worth a look</h1>
+        <h1 className="font-hero mt-5 text-4xl tracking-tight md:text-6xl">Shelves worth a look</h1>
         <p className="mt-5 max-w-2xl text-lg leading-8 text-[#665746]">
           Collections their owners have chosen to show off. Titles, editions and photos — never prices.
         </p>

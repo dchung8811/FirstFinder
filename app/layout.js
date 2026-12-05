@@ -2,13 +2,23 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import ServiceWorkerRegistrar from "./ServiceWorkerRegistrar";
 import AnalyticsUser from "./AnalyticsUser";
 import IOSAppSheet from "./IOSAppSheet";
-import { Fraunces, IBM_Plex_Mono } from "next/font/google";
+import { Fraunces, IBM_Plex_Mono, Libre_Caslon_Display } from "next/font/google";
 import "./globals.css";
 import { HOME_TITLE } from "../src/utils/appNav";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
+});
+
+// For the large page titles only (the font-hero class). Caslon is the face of
+// the printed books people collect here, which Fraunces isn't. It ships in a
+// single regular weight and goes spindly below about 30px, so section headings
+// and the titles on photo-less book jackets stay Fraunces semibold.
+const caslonDisplay = Libre_Caslon_Display({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-caslon-display",
 });
 
 const plexMono = IBM_Plex_Mono({
@@ -63,7 +73,7 @@ export default function RootLayout({ children }) {
 
   return (
     <html lang="en">
-      <body className={`${fraunces.variable} ${plexMono.variable}`}>
+      <body className={`${fraunces.variable} ${caslonDisplay.variable} ${plexMono.variable}`}>
         {children}
         <IOSAppSheet />
         <ServiceWorkerRegistrar />
