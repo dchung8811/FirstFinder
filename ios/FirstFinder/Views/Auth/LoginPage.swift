@@ -29,7 +29,7 @@ struct LoginPage: View {
     private var copy: Copy {
         switch step {
         case .email:
-            Copy(title: "Log in or sign up", sub: "Enter your email to get back to your collection, or to start a free one.", submit: "Continue", submitting: "Continuing...")
+            Copy(title: "Log in or sign up", sub: "Get back to your collection, or start a free one.", submit: "Continue", submitting: "Continuing...")
         case .password:
             Copy(title: "Enter your password", sub: "Log in with the password you chose for this email.", submit: "Log in", submitting: "Logging in...")
         case .create:
@@ -52,6 +52,25 @@ struct LoginPage: View {
                     Text(copy.sub).foregroundStyle(Theme.brown).padding(.top, 8)
                     if let message {
                         AuthMessage(message: message) { goTo($0) }.padding(.top, 16)
+                    }
+
+                    // Google and Apple come first: one tap, nothing to type,
+                    // and most people signing in on a phone take that route.
+                    // The email follows the divider for everyone else.
+                    if AuthFlow.showsSocialButtons(step) {
+                        VStack(spacing: 12) {
+                            SocialAuthButton(icon: Image("GoogleG"), title: "Continue with Google") { Task { await google() } }
+                                .disabled(loading)
+                            if AppConfig.appleSignInEnabled() {
+                                AppleSignInButton { message = .init(kind: .error, text: $0) }
+                            } else {
+                                SocialAuthButton(icon: Image(systemName: "apple.logo"), title: "Continue with Apple") {
+                                    message = .init(kind: .error, text: "Sign in with Apple isn't available yet. Use Google or your email.")
+                                }
+                            }
+                        }
+                        .padding(.top, 20)
+                        OrDivider().padding(.top, 22)
                     }
 
                     VStack(alignment: .leading, spacing: 14) {
@@ -113,21 +132,6 @@ struct LoginPage: View {
                     .font(.subheadline)
                     .foregroundStyle(Theme.brown)
                     .padding(.top, 18)
-
-                    if AuthFlow.showsSocialButtons(step) {
-                        OrDivider().padding(.vertical, 22)
-                        VStack(spacing: 12) {
-                            SocialAuthButton(icon: Image("GoogleG"), title: "Continue with Google") { Task { await google() } }
-                                .disabled(loading)
-                            if AppConfig.appleSignInEnabled() {
-                                AppleSignInButton { message = .init(kind: .error, text: $0) }
-                            } else {
-                                SocialAuthButton(icon: Image(systemName: "apple.logo"), title: "Continue with Apple") {
-                                    message = .init(kind: .error, text: "Sign in with Apple isn't available yet. Use Google or your email.")
-                                }
-                            }
-                        }
-                    }
 
                     // Shown where an account can start: the social buttons on
                     // the first step, the email sign-up on the create step.
