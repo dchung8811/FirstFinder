@@ -5354,7 +5354,7 @@ const providerLabels = { google: "Google", apple: "Apple" };
 const authStepCopy = {
   email: {
     title: "Log in or sign up",
-    sub: "Enter your email to get back to your collection, or to start a free one.",
+    sub: "Get back to your collection, or start a free one.",
     submit: "Continue",
     submitting: "Continuing..."
   },
@@ -5761,7 +5761,7 @@ function LoginPage({ onViewTerms, onViewPrivacy }) {
   // back rather than as a field to edit mid-password.
   const emailSettled = step === "password" || step === "create";
   // Social buttons appear where an account can start: the first step, and
-  // creating one, where the email-updates box above them covers them too.
+  // creating one, where the email-updates box further down covers them too.
   const showSocial = step === "email" || step === "create";
 
   return (
@@ -5771,6 +5771,28 @@ function LoginPage({ onViewTerms, onViewPrivacy }) {
           <h1 className="text-3xl font-semibold tracking-tight">{copy.title}</h1>
           <p className="mt-3 leading-7 text-[#665746]">{copy.sub}</p>
           <AuthMessage message={message} onAction={handleMessageAction} />
+
+          {/* Google and Apple lead, email follows: one tap gets most people in,
+              and the email form is the longer road for everyone else. */}
+          {showSocial && (
+            <div className="mt-6">
+              <div className="grid gap-3">
+                <SocialAuthButton icon="google" disabled={oauthProvider !== null} onClick={() => handleOAuthLogin("google", "Google")}>
+                  {oauthProvider === "google" ? "Opening Google..." : "Continue with Google"}
+                </SocialAuthButton>
+                {appleReady && (
+                  <SocialAuthButton icon="apple" textClassName="text-black" disabled={oauthProvider !== null} onClick={() => handleOAuthLogin("apple", "Apple")}>
+                    {oauthProvider === "apple" ? "Opening Apple..." : "Continue with Apple"}
+                  </SocialAuthButton>
+                )}
+              </div>
+              <div className="mt-6 flex items-center gap-3 text-xs uppercase tracking-widest text-[#a4917a]">
+                <span className="h-px flex-1 bg-[#e6d8bf]" />
+                <span>or</span>
+                <span className="h-px flex-1 bg-[#e6d8bf]" />
+              </div>
+            </div>
+          )}
 
           <form onSubmit={submitHandler} className="mt-6 grid gap-4">
             {emailSettled ? (
@@ -5825,10 +5847,13 @@ function LoginPage({ onViewTerms, onViewPrivacy }) {
                   value={form.confirmPassword}
                   onChange={(confirmPassword) => setForm((current) => ({ ...current, confirmPassword }))}
                 />
-                {/* Covers the Google and Apple buttons below as well as this
+                {/* Covers the Google and Apple buttons above as well as this
                     form: the choice rides through their redirect in browser
-                    storage (src/lib/pendingEmailUpdates.js). Everyone can change
-                    it later in My account. */}
+                    storage (src/lib/pendingEmailUpdates.js). It sits here, after
+                    them, because it reads as part of signing up by email; a
+                    collector who taps Google without seeing it simply isn't
+                    opted in, which is the safe default. Everyone can change it
+                    later in My account. */}
                 <label className="flex cursor-pointer items-start gap-3 text-sm leading-6 text-[#665746]">
                   <input
                     type="checkbox"
@@ -5862,26 +5887,6 @@ function LoginPage({ onViewTerms, onViewPrivacy }) {
             <p className="mt-5 text-sm text-[#665746]">
               Remembered it? <AuthLink onClick={() => goTo(email ? "password" : "email")}>Back to log in</AuthLink>
             </p>
-          )}
-
-          {showSocial && (
-            <div className="mt-6">
-              <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-[#a4917a]">
-                <span className="h-px flex-1 bg-[#e6d8bf]" />
-                <span>or</span>
-                <span className="h-px flex-1 bg-[#e6d8bf]" />
-              </div>
-              <div className="mt-6 grid gap-3">
-                <SocialAuthButton icon="google" disabled={oauthProvider !== null} onClick={() => handleOAuthLogin("google", "Google")}>
-                  {oauthProvider === "google" ? "Opening Google..." : "Continue with Google"}
-                </SocialAuthButton>
-                {appleReady && (
-                  <SocialAuthButton icon="apple" textClassName="text-black" disabled={oauthProvider !== null} onClick={() => handleOAuthLogin("apple", "Apple")}>
-                    {oauthProvider === "apple" ? "Opening Apple..." : "Continue with Apple"}
-                  </SocialAuthButton>
-                )}
-              </div>
-            </div>
           )}
 
           {showSocial && (
