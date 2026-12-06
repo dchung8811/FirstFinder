@@ -14,23 +14,23 @@
     "photos:orphans": "node scripts/find-orphaned-photos.mjs"
   },
   "dependencies": {
-    "@next/third-parties": "^16.4.6",
-    "@supabase/supabase-js": "^2.118.0",
-    "@tailwindcss/postcss": "^4.3.3",
-    "framer-motion": "^14.7.1",
-    "next": "^16.4.6",
-    "nodemailer": "10.2.1",
+    "@next/third-parties": "^16.5.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "framer-motion": "^14.14.0",
+    "next": "^16.5.0",
+    "nodemailer": "10.6.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "0.0.1"
   },
   "devDependencies": {
-    "autoprefixer": "^10.6.2",
+    "autoprefixer": "^10.7.1",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.4.6",
-    "globals": "^17.13.0",
-    "postcss": "^8.5.32",
+    "eslint-config-next": "^16.5.0",
+    "globals": "^17.15.0",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.3.3",
-    "vitest": "^5.0.5"
+    "vitest": "^5.1.2"
   }
 }
