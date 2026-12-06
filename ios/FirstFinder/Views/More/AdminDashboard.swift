@@ -305,7 +305,7 @@ private struct BannerPanel: View {
                         Text("To everyone, signed in or not, at the top of every page in the app.").font(.caption).foregroundStyle(Theme.brownMuted)
                     }
                 }
-                .tint(Theme.green)
+                .tint(Theme.switchOn)
                 Text("Message").font(.subheadline.weight(.medium))
                 TextField("", text: Binding(get: { draft.message }, set: { draft.message = String($0.prefix(160)) }), axis: .vertical)
                     .lineLimit(2...4)

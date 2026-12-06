@@ -134,7 +134,7 @@ struct MyAccountPage: View {
                                     Text(PublicCollection.visibilities.first { $0.value == share.visibility }?.label ?? "Off").font(.caption).foregroundStyle(Theme.brown)
                                 }
                             }
-                            .tint(Theme.green)
+                            .tint(Theme.switchOn)
                             Toggle(isOn: Binding(get: { share.visibility == "listed" && share.showOnExplore }, set: { on in
                                 var next = share
                                 next.showOnExplore = on
@@ -146,7 +146,7 @@ struct MyAccountPage: View {
                                         .font(.caption).foregroundStyle(Theme.brown)
                                 }
                             }
-                            .tint(Theme.green)
+                            .tint(Theme.switchOn)
                             .disabled(share.visibility != "listed")
                         }
                     }
