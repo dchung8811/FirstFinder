@@ -67,7 +67,9 @@ struct ShareCollectionDialog: View {
                     .disabled(!dirty || app.isSaving)
                 }
                 ToolbarItem(placement: .bottomBar) {
-                    if dirty { Text("Unsaved changes").font(.footnote).foregroundStyle(Theme.brownSoft) }
+                    // fixedSize: iOS 26 sizes a bottom-bar item like an icon
+                    // button, which cut this to "Uns…".
+                    if dirty { Text("Unsaved changes").font(.footnote).foregroundStyle(Theme.brownSoft).fixedSize() }
                 }
             }
             .confirmationDialog("Reset your link?", isPresented: $confirmingReset, titleVisibility: .visible) {
@@ -375,6 +377,12 @@ struct SharePreviewCard: View {
             }
             .frame(height: 128)
             .clipped()
+            // clipped() trims only what's drawn. A portrait photo fills the
+            // width and stands some 170 points taller than this frame each
+            // way, and that unseen overflow took the taps meant for "Show on
+            // Explore" just above: it couldn't be ticked from here. Sample
+            // covers never overflow, so only real photos showed it.
+            .contentShape(Rectangle())
             VStack(alignment: .leading, spacing: 6) {
                 Text(item.name.isEmpty ? "Untitled item" : item.name).font(.headline)
                 if !credit.isEmpty { Text(credit).font(.subheadline).foregroundStyle(Theme.brown) }

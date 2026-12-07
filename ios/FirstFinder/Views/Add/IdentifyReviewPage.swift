@@ -105,6 +105,8 @@ struct IdentifyReviewPage: View {
                         ZStack { Theme.pill; SignedPhoto(path: photo.path) }
                             .frame(width: 72, height: 72)
                             .clipShape(RoundedRectangle(cornerRadius: 12))
+                            // Taps too, not just drawing: see CollectionCard's cover.
+                            .contentShape(Rectangle())
                             .overlay(alignment: .topLeading) {
                                 if index == 0 { Chip(text: "Cover", tone: .tint).scaleEffect(0.8).offset(x: -6, y: -8) }
                             }

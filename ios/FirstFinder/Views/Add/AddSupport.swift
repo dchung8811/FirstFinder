@@ -193,6 +193,8 @@ struct PhotoUploader: View {
                             ZStack { Theme.pill; SignedPhoto(path: photo.path) }
                                 .frame(height: 80)
                                 .clipShape(RoundedRectangle(cornerRadius: 12))
+                                // Taps too, not just drawing: see CollectionCard's cover.
+                                .contentShape(Rectangle())
                             Button {
                                 photos.removeAll { $0.path == photo.path }
                                 app.pendingPhotos.forget([photo.path])
