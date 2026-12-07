@@ -51,6 +51,12 @@ enum Theme {
     static let actionPressed = adaptive(0x0f332d, dark: 0xedf4f2)
     static let onAction = adaptive(0xfff7ea, dark: 0x123f38)
 
+    // The "on" track of a switch. Its thumb is white in both modes, so in
+    // dark it can't take `green`, which flips to near-white there: a switch
+    // that was on showed white on white. This is the scan sweep's green,
+    // light enough to stand off the card and dark enough to hold the thumb.
+    static let switchOn = adaptive(0x123f38, dark: 0x2f7d6b)
+
     // States, from the web's toast and warning styles.
     static let warningSurface = adaptive(0xfff3d8, dark: 0x3f352a)
     static let warningInk = adaptive(0x6d5526, dark: 0xfff3d8)

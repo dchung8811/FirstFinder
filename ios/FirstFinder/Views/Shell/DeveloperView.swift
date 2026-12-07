@@ -38,7 +38,7 @@ struct DeveloperView: View {
             }
 
             Section {
-                Toggle("Act as offline", isOn: $app.forceOffline)
+                Toggle("Act as offline", isOn: $app.forceOffline).tint(Theme.switchOn)
             } footer: {
                 Text("Shows the offline banner and stops fetches, keeping whatever was last loaded.")
             }
